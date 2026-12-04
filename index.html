@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalaPark · Registrar incidencia (CU-15)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">P</span>
+      <div>
+        <strong>TalaPark</strong>
+        <small>Panel del inspector</small>
+      </div>
+    </div>
+    <div class="user"><span id="inspector-nombre"></span> · <b id="inspector-id"></b></div>
+  </header>
+
+  <main class="layout">
+    <div class="main">
+      <!-- CU-14 · Consultar ticket con la matrícula -->
+      <section class="card">
+        <span class="tag">CU-14</span>
+        <h1>Consultar matrícula</h1>
+        <p class="muted">Introduce la matrícula del vehículo para comprobar su ticket del día.</p>
+        <form id="form-consulta" class="row">
+          <input id="input-matricula" type="text" placeholder="Ej. 5678DEF" maxlength="7" autocomplete="off" required>
+          <button type="submit" class="btn primary">Consultar</button>
+        </form>
+        <div class="chips">
+          <span class="muted">Prueba con:</span>
+          <button class="chip" data-m="1234ABC">1234ABC</button>
+          <button class="chip" data-m="5678DEF">5678DEF</button>
+          <button class="chip" data-m="9012GHI">9012GHI</button>
+          <button class="chip" data-m="3456JKL">3456JKL</button>
+        </div>
+        <div id="resultado" class="hidden"></div>
+      </section>
+
+      <!-- CU-15 · Registrar incidencia -->
+      <section class="card" id="card-incidencia">
+        <span class="tag">CU-15</span>
+        <h1>Registrar incidencia</h1>
+
+        <!-- Paso 1 · Formulario -->
+        <form id="form-incidencia" class="step">
+          <p class="muted" id="hint-incidencia">Escribe la matrícula, elige el motivo y pulsa «Registrar incidencia». Antes de registrarla, el sistema comprueba su ticket del día (CU-14).</p>
+          <fieldset id="campos-incidencia">
+            <div class="grid2">
+              <label class="field">
+                <span>Matrícula</span>
+                <input type="text" id="inc-matricula" placeholder="Ej. 5678DEF" maxlength="7" autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Inspector</span>
+                <input type="text" id="inc-inspector" readonly>
+              </label>
+            </div>
+            <div class="field">
+              <span>Motivo de la incidencia</span>
+              <div class="motivos">
+                <label class="motivo">
+                  <input type="radio" name="motivo" value="TICKET_CADUCADO">
+                  <span><b>Ticket caducado</b><small>Tenía ticket hoy, pero ya ha vencido</small></span>
+                </label>
+                <label class="motivo">
+                  <input type="radio" name="motivo" value="NO_EXISTE_TICKET">
+                  <span><b>No existe ticket</b><small>No hay ningún ticket hoy para esta matrícula</small></span>
+                </label>
+              </div>
+              <p class="field-error hidden" id="error-motivo"></p>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn danger">Registrar incidencia</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- Paso 2 · Incidencia precargada: revisar y confirmar -->
+        <div class="step hidden" id="step-confirmar">
+          <p class="muted">Revisa los datos de la incidencia y confirma el registro.</p>
+          <dl class="datos">
+            <dt>Matrícula</dt><dd id="pre-matricula"></dd>
+            <dt>Motivo</dt><dd id="pre-motivo"></dd>
+            <dt>Fecha y hora</dt><dd id="pre-fecha"></dd>
+            <dt>Inspector</dt><dd id="pre-inspector"></dd>
+          </dl>
+          <div id="error-confirmar"></div>
+          <div class="actions">
+            <button class="btn ghost" id="btn-cancelar">Cancelar</button>
+            <button class="btn primary" id="btn-confirmar">Confirmar incidencia</button>
+          </div>
+        </div>
+
+        <!-- Paso 3 · Resultado -->
+        <div class="step hidden" id="step-final">
+          <div id="final"></div>
+          <button class="btn primary" id="btn-nueva">Nueva consulta</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card small">
+        <h2>Simular escenarios</h2>
+        <label class="toggle">
+          <input type="checkbox" id="sim-red">
+          <span>Sin conexión con el servidor <em>(E1)</em></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="sim-paga">
+          <span>El conductor paga antes de confirmar <em>(A2)</em></span>
+        </label>
+      </section>
+
+      <section class="card small">
+        <h2>Incidencias registradas</h2>
+        <ul id="lista" class="lista"><li class="muted">Todavía no hay incidencias.</li></ul>
+      </section>
+
+      <section class="card small">
+        <h2>Registro de actividad</h2>
+        <ol id="log" class="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">Demo académica · ISW1 · Grupo E3-L1 · Datos simulados</footer>
+  <script src="app.js"></script>
+</body>
+</html>
